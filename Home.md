@@ -1,1 +1,1 @@
-Welcome to the BD_2-P2 wiki!
+Wiki Proyecto 2 BD2
