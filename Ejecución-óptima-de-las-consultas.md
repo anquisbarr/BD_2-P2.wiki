@@ -14,3 +14,5 @@ def SearchQuery():
         data = json.loads(data)
         return render_template('index.html', consultas = data)
 ```
+
+## Funciones
