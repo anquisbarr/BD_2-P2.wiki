@@ -1,6 +1,7 @@
 # Funciones para la ejecución óptima de las consultas
 
-## 
+## Ruta de la respuesta a la consulta
+Ruta en el servidor para mostrar la respuesta de la función retrieve tweets.
 
 ```python
 @app.route('/consulta', methods=['POST'])
