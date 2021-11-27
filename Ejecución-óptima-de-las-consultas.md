@@ -15,4 +15,20 @@ def SearchQuery():
         return render_template('index.html', consultas = data)
 ```
 
+## Funciones para calcular la distancia y la normal
+```python
+def cosine(q, q_norm, doc, doc_norm):
+    dot = float(0)
+    for term_id in q:
+        if (term_id in doc):
+            dot += q[term_id] * doc[term_id]
+    return dot/(q_norm*doc_norm)
+
+def norm(tweet_list):
+    val = np.array(list(tweet_list.values()))
+    return np.linalg.norm(val)
+```
+
+
+
 ## Funciones
