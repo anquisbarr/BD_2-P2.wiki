@@ -29,7 +29,7 @@ def norm(tweet_list):
     return np.linalg.norm(val)
 ```
 
-## Función para encontrar los K elementos más cercanos a la consulta q
+## Función para encontrar los "K" elementos más cercanos a la consulta "q"
 ```python
 def searchKNN(q,k):
     priority_queue = PriorityQueue()
