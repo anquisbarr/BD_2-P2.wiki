@@ -29,6 +29,29 @@ def norm(tweet_list):
     return np.linalg.norm(val)
 ```
 
-
-
-## Funciones
+## Función para encontrar los K elementos más cercanos a la consulta q
+```python
+def searchKNN(q,k):
+    priority_queue = PriorityQueue()
+    q = queryParser(q)
+    q_norm = norm(q)
+    for tweet_id in tweets_dict:
+        doc = tweets_dict[tweet_id][1]
+        doc_norm = tweets_dict[tweet_id][2]
+        cosine_val = cosine(q,q_norm,doc,doc_norm)
+        if (priority_queue.qsize() < k):
+            priority_queue.put((cosine_val,tweet_id))
+        else:
+            top_prio = priority_queue.get()
+            if (cosine_val > top_prio[0]):
+                priority_queue.put((cosine_val,tweet_id))
+            else:
+                 priority_queue.put(top_prio)
+    result = [0] * k
+    i = k -1
+    while not priority_queue.empty():
+        data = priority_queue.get()
+        result[i] = data
+        i -= 1
+    return result
+```
